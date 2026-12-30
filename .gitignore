@@ -7,11 +7,20 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+node_modules/
 .env
-dist
-dist-ssr
+.env.*
+!.env.example
+dist/
+dist-ssr/
 *.local
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+secrets/
 
 # Editor directories and files
 .vscode/*
