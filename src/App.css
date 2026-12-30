@@ -32,8 +32,16 @@
 .hero-copy button { min-height: 34px; padding: 0 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: rgba(255,255,255,.1); color: #fff; display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; }
 .hero-illustration { position: absolute; inset: 0 0 0 auto; width: 46%; overflow: hidden; }
 .hero-sun { position: absolute; top: 25px; right: -14px; width: 138px; height: 138px; border-radius: 50%; background: #f6d66b; opacity: .94; }
-.hero-bowl { position: absolute; right: 16px; bottom: -14px; width: 112px; height: 112px; border-radius: 50% 50% 18px 18px; background: #f5b99f; color: #245c46; display: grid; place-items: center; transform: rotate(-8deg); box-shadow: inset 0 -12px 0 rgba(132, 72, 55, .1); }
-.hero-bowl svg { width: 50px; height: 50px; transform: rotate(8deg); }
+.hero-fridge { position: absolute; z-index: 2; right: 21px; bottom: 10px; width: 78px; height: 137px; padding: 5px; border: 1px solid rgba(143,230,176,.3); border-radius: 16px; background: linear-gradient(140deg, #17442d, #0b2418 75%); box-shadow: 11px 15px 25px rgba(0,0,0,.24), inset 1px 0 rgba(255,255,255,.13), 0 0 25px rgba(41,168,117,.2); transform: perspective(350px) rotateY(-11deg); }
+.fridge-door { position: relative; border: 1px solid rgba(143,230,176,.14); border-radius: 9px; background: linear-gradient(110deg, rgba(143,230,176,.12), rgba(16,53,34,.5)); }
+.fridge-main { height: 70%; margin-bottom: 4px; }
+.fridge-freezer { height: calc(30% - 4px); }
+.fridge-door span { position: absolute; top: 50%; right: 6px; width: 2px; height: 19px; border-radius: 2px; background: rgba(183,243,74,.72); box-shadow: 0 0 7px rgba(183,243,74,.32); transform: translateY(-50%); }
+.hero-fridge>i { position: absolute; top: 9px; left: 8px; width: 14px; height: 14px; border: 1px solid rgba(183,243,74,.34); border-radius: 5px; color: #b7f34a; display: grid; place-items: center; font: 800 8px 'Plus Jakarta Sans'; font-style: normal; }
+.hero-food { position: absolute; z-index: 3; width: 32px; height: 32px; border: 1px solid rgba(183,243,74,.2); border-radius: 11px; background: rgba(16,53,34,.83); color: #b7f34a; display: grid; place-items: center; box-shadow: 0 7px 18px rgba(0,0,0,.2), 0 0 16px rgba(41,168,117,.17); backdrop-filter: blur(8px); animation: food-hover 5s ease-in-out infinite; }
+.food-apple { top: 48px; left: 2px; }
+.food-carrot { top: 112px; left: 17px; width: 29px; height: 29px; animation-delay: -1.7s; }
+.food-milk { top: 37px; right: 4px; width: 27px; height: 27px; animation-delay: -3.2s; }
 .hero-leaf { position: absolute; z-index: 1; color: #65a879; }
 .leaf-one { top: 39px; right: 69px; transform: rotate(-35deg); }
 .leaf-two { top: 70px; right: 108px; transform: rotate(42deg) scale(.8); color: #245c46; }
@@ -366,7 +374,8 @@
   .hero-copy { width: 70%; padding-left: 15px; }
   .hero-copy>strong { font-size: 20px; }
   .hero-illustration { width: 43%; opacity: .9; }
-  .hero-bowl { right: 5px; width: 94px; height: 94px; }
+  .hero-fridge { right: 8px; width: 67px; height: 122px; }
+  .hero-food { transform: scale(.88); }
   .quick-grid button { padding: 8px; gap: 7px; }
   .quick-grid button>span { width: 33px; height: 33px; }
   .quick-grid button strong { font-size: 10px; }
@@ -441,11 +450,10 @@
   box-shadow: 0 0 50px rgba(101,217,111,.24);
   animation: nature-float 7s ease-in-out infinite alternate;
 }
-:root:not([data-theme='light']) .hero-bowl {
-  border: 1px solid rgba(143,230,176,.22);
-  background: linear-gradient(140deg, #29a875, #17442d 72%);
-  color: #b7f34a;
-  box-shadow: 0 0 38px rgba(41,168,117,.3), inset 0 1px rgba(255,255,255,.17);
+:root:not([data-theme='light']) .hero-fridge {
+  border-color: rgba(183,243,74,.28);
+  background: linear-gradient(140deg, #1d5a3b, #0b2418 75%);
+  box-shadow: 11px 15px 25px rgba(0,0,0,.24), inset 1px 0 rgba(255,255,255,.13), 0 0 30px rgba(41,168,117,.24);
 }
 :root:not([data-theme='light']) .hero-leaf { color: #8fe6b0; filter: drop-shadow(0 0 7px rgba(143,230,176,.35)); }
 :root:not([data-theme='light']) .hero-leaf.leaf-two { color: #b7f34a; }
@@ -960,4 +968,264 @@
   :root:not([data-theme='light']) .assistant-avatar::after,
   :root:not([data-theme='light']) .scan-orb,
   :root:not([data-theme='light']) .scan-pulse { animation: none; }
+}
+
+/* Page-specific atmosphere and pointer-aware glass */
+.page {
+  position: relative;
+  isolation: isolate;
+}
+.page::before,
+.page::after {
+  position: absolute;
+  z-index: -1;
+  width: min(76vw, 620px, 100%);
+  height: 500px;
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+  filter: blur(48px);
+  opacity: .31;
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+}
+.page::before {
+  top: -110px;
+  right: 3%;
+  background:
+    radial-gradient(ellipse at 42% 42%, var(--page-glow-a, rgba(41,168,117,.28)), transparent 66%),
+    radial-gradient(ellipse at 68% 58%, var(--page-glow-b, rgba(101,217,111,.12)), transparent 62%);
+}
+.page::after {
+  top: 34%;
+  left: 3%;
+  width: min(62vw, 500px, 100%);
+  height: 430px;
+  opacity: .19;
+  background: radial-gradient(ellipse at 52% 48%, var(--page-glow-b, rgba(101,217,111,.14)), transparent 68%);
+  animation-delay: -12s;
+  animation-direction: alternate-reverse;
+}
+.page[data-page='home'] { --page-glow-a: rgba(41,168,117,.3); --page-glow-b: rgba(183,243,74,.12); }
+.page[data-page='my-fridge'] { --page-glow-a: rgba(41,168,117,.24); --page-glow-b: rgba(143,230,176,.12); }
+.page[data-page='recipes'] { --page-glow-a: rgba(101,217,111,.22); --page-glow-b: rgba(183,243,74,.1); }
+.page[data-page='ai-kitchen-companion'] { --page-glow-a: rgba(41,168,117,.34); --page-glow-b: rgba(143,230,176,.16); }
+.page[data-page='scan-food'] { --page-glow-a: rgba(183,243,74,.2); --page-glow-b: rgba(41,168,117,.22); }
+.page[data-page='shopping-list'],
+.page[data-page='profile'] { --page-glow-a: rgba(41,168,117,.2); --page-glow-b: rgba(143,230,176,.1); }
+:root[data-theme='light'] .page::before,
+:root[data-theme='light'] .page::after { opacity: .12; }
+
+.interactive-surface {
+  transform-style: preserve-3d;
+  rotate: var(--card-tilt-axis, 0 0 1) var(--card-tilt-angle, 0deg);
+  transition: rotate .2s cubic-bezier(.2,.7,.2,1), translate .18s ease, border-color .2s ease, box-shadow .22s ease;
+}
+.interactive-surface::before {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(245px circle at var(--light-x,50%) var(--light-y,50%), var(--pointer-glow), transparent 72%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .interactive-surface:hover {
+    border-color: var(--glass-edge);
+    box-shadow: 0 16px 38px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.07);
+  }
+  .interactive-surface:hover::before { opacity: .85; }
+  .product-card.interactive-surface:hover,
+  .recipe-card.interactive-surface:hover { translate: 0 -3px; }
+}
+@media (hover: none) {
+  .interactive-surface:active { scale: .988; }
+}
+
+.route-transition { min-height: 100svh; }
+.hero-illustration { pointer-events: none; }
+.hero-fridge { transform-origin: 50% 100%; animation: fridge-hover 6.5s ease-in-out infinite; }
+.hero-food { animation-name: food-hover; }
+.food-carrot { animation-duration: 5.8s; }
+.food-milk { animation-duration: 6.3s; }
+.dashboard-hero.interactive-surface::before { background: radial-gradient(240px circle at var(--light-x,50%) var(--light-y,50%), rgba(183,243,74,.12), transparent 72%); }
+
+.assistant-intro { min-height: 68px; }
+.assistant-orb {
+  --orb-size: 88px;
+  position: relative;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  margin: 0 auto 15px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.assistant-orb.compact {
+  --orb-size: 46px;
+  margin: 0 2px 0 0;
+}
+.orb-aura,
+.orb-ring,
+.orb-core,
+.orb-particle { position: absolute; border-radius: 50%; }
+.orb-aura {
+  inset: 15%;
+  background: radial-gradient(circle, rgba(101,217,111,.62), rgba(41,168,117,.18) 56%, transparent 76%);
+  filter: blur(9px);
+  animation: orb-aura-pulse 3.8s ease-in-out infinite alternate;
+}
+.orb-ring { border: 1px solid rgba(183,243,74,.27); }
+.assistant-orb .ring-one {
+  inset: 8%;
+  border-style: solid dashed;
+  animation: orb-ring 12s linear infinite;
+}
+.assistant-orb .ring-two {
+  inset: 0;
+  border-color: rgba(143,230,176,.2);
+  border-style: dashed solid;
+  animation: orb-ring 19s linear infinite reverse;
+}
+.orb-core {
+  z-index: 1;
+  width: 58%;
+  height: 58%;
+  border: 1px solid rgba(183,243,74,.48);
+  background: radial-gradient(circle at 34% 26%, #8fe6b0, #29a875 36%, #103522 78%);
+  color: #eaffbd;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 28px rgba(41,168,117,.4), inset 0 0 15px rgba(255,255,255,.18);
+  animation: orb-core-breathe 3.4s ease-in-out infinite alternate;
+}
+.orb-core svg { filter: drop-shadow(0 0 6px rgba(183,243,74,.7)); }
+.orb-particle {
+  z-index: 2;
+  width: 5px;
+  height: 5px;
+  background: #b7f34a;
+  box-shadow: 0 0 11px rgba(183,243,74,.85);
+}
+.particle-one { top: 13%; left: 23%; animation: particle-drift 3.4s ease-in-out infinite alternate; }
+.particle-two { right: 12%; bottom: 21%; width: 4px; height: 4px; background: #8fe6b0; animation: particle-drift 4.1s ease-in-out infinite alternate-reverse; }
+.assistant-orb.compact .orb-ring.ring-one { inset: 5%; }
+.assistant-orb.compact .orb-ring.ring-two { inset: -4px; }
+.assistant-orb.compact .orb-particle { width: 3px; height: 3px; }
+.assistant-orb.state-thinking .orb-core { animation-duration: .85s; box-shadow: 0 0 38px rgba(183,243,74,.42), inset 0 0 18px rgba(255,255,255,.2); }
+.assistant-orb.state-thinking .ring-one { animation-duration: 4s; }
+.assistant-orb.state-thinking .ring-two { animation-duration: 7s; }
+.assistant-orb.state-responding .orb-core { animation: orb-respond .52s ease-out 2; }
+.chat-welcome { margin-top: 3vh; }
+.chat-welcome .eyebrow { display: block; }
+
+.recipe-photo { opacity: .84; }
+.recipe-photo-scrim {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7,26,18,.2), transparent 40%, rgba(7,26,18,.35));
+  pointer-events: none;
+}
+:root:not([data-theme='light']) .recipe-detail-art>img {
+  opacity: .68;
+  filter: saturate(1.05) brightness(.88);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+}
+.recipe-sheet .recipe-detail-art {
+  height: min(34svh, 245px);
+  margin: -10px -19px 18px;
+  border-radius: 0 0 22px 22px;
+}
+.recipe-sheet .ingredient-list li { transition: border-color .2s ease; }
+.recipe-sheet .ingredient-list li:hover { border-bottom-color: var(--glass-edge); }
+.recipe-sheet .instruction-list li>span { box-shadow: 0 0 0 4px rgba(41,168,117,.08); }
+.favorite:active { scale: .9; }
+
+.shopping-progress {
+  margin: 14px 0 5px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--glass);
+  box-shadow: inset 0 1px rgba(255,255,255,.04);
+  backdrop-filter: blur(14px);
+}
+.shopping-progress>div:first-child { margin-bottom: 9px; display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+.shopping-progress strong { color: var(--ink); font-size: 10px; }
+.shopping-progress .progress-track { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(143,230,176,.1); }
+.shopping-progress .progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #29a875, #b7f34a); box-shadow: 0 0 12px rgba(183,243,74,.32); transition: width .45s cubic-bezier(.2,.7,.2,1); }
+.check-circle { transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.shopping-item.purchased .check-circle { border-color: #b7f34a; background: rgba(183,243,74,.15); box-shadow: 0 0 12px rgba(183,243,74,.13); }
+
+.status i { box-shadow: 0 0 0 3px currentColor; opacity: .82; }
+.status.fresh i { box-shadow: 0 0 0 3px rgba(101,217,111,.13), 0 0 8px rgba(101,217,111,.22); }
+.status.warning i { box-shadow: 0 0 0 3px rgba(183,243,74,.14), 0 0 8px rgba(183,243,74,.2); }
+.status.today i,
+.status.danger i { box-shadow: 0 0 0 3px rgba(229,132,117,.14), 0 0 8px rgba(229,132,117,.18); }
+.search-box,
+.field input,
+.field textarea,
+.field select,
+.filter-row select,
+.recipe-filter select,
+.add-shopping input,
+.add-shopping select {
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.search-box:focus-within,
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.filter-row select:focus,
+.recipe-filter select:focus,
+.add-shopping input:focus,
+.add-shopping select:focus {
+  border-color: var(--glass-edge);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--pointer-glow);
+}
+.primary:active,
+.icon-button:active,
+.add-button:active,
+.nav-item:active,
+.check-circle:active,
+.chat-composer button:active,
+.scan-controls button:active { scale: .97; }
+.error-toast { animation: toast-enter .24s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes ambient-drift { from { transform: translate3d(-1.5%,0,0) scale(.96); } to { transform: translate3d(1.5%,2%,0) scale(1.04); } }
+@keyframes fridge-hover { from { translate: 0 0; } to { translate: 0 -4px; } }
+@keyframes food-hover { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes orb-aura-pulse { from { opacity: .68; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes orb-core-breathe { from { transform: scale(.94); filter: brightness(.92); } to { transform: scale(1.04); filter: brightness(1.12); } }
+@keyframes orb-respond { 50% { transform: scale(1.14); filter: brightness(1.24); } }
+@keyframes particle-drift { to { translate: 3px -4px; opacity: .56; } }
+@keyframes toast-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 380px) {
+  .assistant-orb { --orb-size: 76px; }
+  .assistant-orb.compact { --orb-size: 43px; }
+  .chat-welcome { margin-top: 2vh; }
+  .hero-fridge { right: 8px; width: 63px; height: 115px; }
+  .hero-food { scale: .9; }
+  .shopping-progress { padding-right: 11px; padding-left: 11px; }
+}
+@media (min-width: 760px) {
+  .page::before { right: -10%; }
+  .page::after { left: -15%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page::before,
+  .page::after,
+  .hero-fridge,
+  .hero-food,
+  .assistant-orb *,
+  .error-toast { animation: none !important; }
+  .interactive-surface { rotate: none !important; transition: none !important; }
+  .interactive-surface::before { transition: none !important; }
+  .shopping-progress .progress-track span { transition: none !important; }
 }

@@ -27,6 +27,8 @@
   --surface-soft: #103522;
   --nav-surface: rgba(7, 26, 18, .91);
   --glass: rgba(16, 53, 34, .72);
+  --glass-edge: rgba(143, 230, 176, .22);
+  --pointer-glow: rgba(183, 243, 74, .13);
   --shadow-card: 0 12px 32px rgba(0, 0, 0, .23);
   --shadow-float: 0 24px 70px rgba(0, 0, 0, .48);
   --radius-sm: 12px;
@@ -62,6 +64,8 @@
   --surface-soft: #f6f7f1;
   --nav-surface: rgba(255, 255, 255, .92);
   --glass: rgba(255, 255, 255, .78);
+  --glass-edge: rgba(36, 92, 70, .2);
+  --pointer-glow: rgba(101, 168, 121, .12);
   --shadow-card: 0 8px 26px rgba(48, 73, 55, .055);
   --shadow-float: 0 20px 55px rgba(35, 65, 47, .15);
 }
